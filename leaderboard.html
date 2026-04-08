@@ -1,0 +1,583 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inferno Leaderboard | Sports Council</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f1f5f9;
+            --primary-red: #dc2626;
+            --primary-dark: #0f172a;
+            --surface: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Matching Header from Home Page */
+        .header {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header h1::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-red);
+            border-radius: 50%;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-red);
+        }
+
+        /* Main Content Wrapper */
+        .main-container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 3rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .title-section {
+            text-align: center;
+        }
+
+        .title-section h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-section h2 span {
+            color: var(--primary-red);
+        }
+
+        .title-section p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* Table Styling */
+        .table-wrapper {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th {
+            background: var(--primary-dark);
+            color: white;
+            padding: 18px 24px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            font-weight: 600;
+        }
+
+        /* Add a subtle red accent line below the header */
+        th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-red);
+        }
+
+        td {
+            padding: 16px 24px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Alternating row colors for readability */
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        tr:hover td {
+            background: #fef2f2; /* Light red tint */
+            color: var(--primary-dark);
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        /* Loading State */
+        #loading {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 3rem;
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid #e2e8f0;
+            border-top-color: var(--primary-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Sports Council IITK</h1>
+        <a href="index.html" class="back-btn">← Back to Home</a>
+    </header>
+
+    <main class="main-container">
+        
+        <div class="title-section">
+            <h2>Inferno <span>Leaderboard</span></h2>
+            <p>Inter Hall Sports Championship</p>
+        </div>
+
+        <div id="loading">
+            <div class="spinner"></div> Syncing live points...
+        </div>
+
+        <div class="table-wrapper" style="display: none;" id="tableWrapper">
+            <table id="sheetTable"></table>
+        </div>
+
+    </main>
+
+    <script>
+        const sheetUrl = "https://docs.google.com/spreadsheets/d/1_FmdxZjA9FjDSDal7EgqwoXsap2chzQZQLgxcIA75qM/export?format=csv";
+
+        fetch(sheetUrl)
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('tableWrapper').style.display = 'block';
+
+                let rows = data.split("\n").filter(row => row.trim() !== "");
+                let table = document.getElementById("sheetTable");
+
+                rows.forEach((row, index) => {
+                    let tr = document.createElement("tr");
+                    
+                    // Regex handles commas inside quotes correctly (Standard CSV format)
+                    let cols = row.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || row.split(","); 
+                    
+                    cols.forEach(col => {
+                        let cell = document.createElement(index === 0 ? "th" : "td");
+                        cell.innerText = col.replace(/(^"|"$)/g, '').trim(); 
+                        tr.appendChild(cell);
+                    });
+                    
+                    table.appendChild(tr);
+                });
+            })
+            .catch(error => {
+                document.getElementById('loading').innerHTML = "⚠️ Failed to connect to the leaderboard database.";
+                document.getElementById('loading').style.color = "var(--primary-red)";
+            });
+    </script>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inferno Leaderboard | Sports Council</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f1f5f9;
+            --primary-red: #dc2626;
+            --primary-dark: #0f172a;
+            --surface: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Matching Header from Home Page */
+        .header {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header h1::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-red);
+            border-radius: 50%;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-red);
+        }
+
+        /* Main Content Wrapper */
+        .main-container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 3rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .title-section {
+            text-align: center;
+        }
+
+        .title-section h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-section h2 span {
+            color: var(--primary-red);
+        }
+
+        .title-section p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* Table Styling */
+        .table-wrapper {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th {
+            background: var(--primary-dark);
+            color: white;
+            padding: 18px 24px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            font-weight: 600;
+        }
+
+        th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-red);
+        }
+
+        td {
+            padding: 16px 24px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        tr:hover td {
+            background: #fef2f2;
+            color: var(--primary-dark);
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        /* NEW: Styled Link Button */
+        .sheet-btn {
+            background: var(--primary-red);
+            color: white !important;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+        }
+
+        .sheet-btn:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(220, 38, 38, 0.3);
+        }
+
+        /* Loading State */
+        #loading {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 3rem;
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid #e2e8f0;
+            border-top-color: var(--primary-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+th:last-child, 
+td:last-child {
+    text-align: right;
+    padding-right: 32px;
+    width: 120px; /* Keeps the column width consistent */
+}
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Sports Council IITK</h1>
+        <a href="index.html" class="back-btn">← Back to Home</a>
+    </header>
+
+    <main class="main-container">
+        
+        <div class="title-section">
+            <h2>Inferno <span>Leaderboard</span></h2>
+            <p>Inter Hall Sports Championship</p>
+        </div>
+
+        <div id="loading">
+            <div class="spinner"></div> Syncing live points...
+        </div>
+
+        <div class="table-wrapper" style="display: none;" id="tableWrapper">
+            <table id="sheetTable"></table>
+        </div>
+
+    </main>
+
+    <script>
+        const sheetUrl = "https://docs.google.com/spreadsheets/d/1_FmdxZjA9FjDSDal7EgqwoXsap2chzQZQLgxcIA75qM/export?format=csv";
+
+        fetch(sheetUrl)
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('tableWrapper').style.display = 'block';
+
+                let rows = data.split("\n").filter(row => row.trim() !== "");
+                let table = document.getElementById("sheetTable");
+
+                rows.forEach((row, index) => {
+                    let tr = document.createElement("tr");
+                    
+                    let cols = row.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || row.split(","); 
+                    
+                    cols.forEach(col => {
+                        let cell = document.createElement(index === 0 ? "th" : "td");
+                        let cleanText = col.replace(/(^"|"$)/g, '').trim(); 
+                        
+                        if (index === 0) {
+                            // Header row gets normal text
+                         // If the header is totally empty (like the last column often is), name it "DETAILS"
+    if (cleanText === "" || cleanText === "--") {
+        cell.innerText = "DETAILS";
+    } else {
+        cell.innerText = cleanText;
+    }
+                        } else {
+                            // Data rows check if the cell contains a link
+                            if (cleanText.startsWith("http://") || cleanText.startsWith("https://")) {
+                                cell.innerHTML = `<a href="${cleanText}" target="_blank" class="sheet-btn">View Results</a>`;
+                            } else {
+                                cell.innerText = cleanText;
+                            }
+                        }
+                        
+                        tr.appendChild(cell);
+                    });
+                    
+                    table.appendChild(tr);
+                });
+            })
+            .catch(error => {
+                document.getElementById('loading').innerHTML = "⚠️ Failed to connect to the leaderboard database.";
+                document.getElementById('loading').style.color = "var(--primary-red)";
+            });
+    </script>
+
+</body>
+</html>

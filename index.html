@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Council | IIT Kanpur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f1f5f9;
+            --primary-red: #dc2626;
+            --primary-dark: #0f172a;
+            --surface: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header h1::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-red);
+            border-radius: 50%;
+        }
+
+        /* Main Layout */
+        .container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            gap: 1.5rem;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .menu-item {
+            padding: 0.8rem 1.2rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: #f8fafc;
+            border-left-color: var(--primary-red);
+            color: var(--primary-red);
+            transform: translateX(4px);
+        }
+
+        .menu-item.active {
+            background: var(--primary-dark);
+            color: white;
+            border-left-color: var(--primary-red);
+        }
+
+        .menu-item.active:hover {
+            transform: none;
+            color: white;
+        }
+
+        .btn-leaderboard {
+            margin-top: 1rem;
+            background: linear-gradient(135deg, #ef4444, var(--primary-red));
+            color: white;
+            text-align: center;
+            border-left: none;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-leaderboard:hover {
+            background: linear-gradient(135deg, #b91c1c, #991b1b);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content Area */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-card {
+            background: var(--primary-dark);
+            color: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column-reverse;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-text {
+            z-index: 2;
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .news-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.6rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .news-badge span {
+            color: #ef4444;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            object-fit: cover;
+            z-index: 2;
+        }
+
+        /* Decorative background element */
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-red);
+            filter: blur(100px);
+            opacity: 0.15;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Footer inside content */
+        .footer {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            word-spacing: 5px;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 900px) {
+            .container {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .sidebar {
+                width: 260px;
+                position: sticky;
+                top: 90px; /* Offset for header */
+            }
+            .hero-card {
+                flex-direction: row;
+                padding: 3rem;
+            }
+        }
+
+        @media (max-width: 899px) {
+            .sidebar {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0.8rem;
+                border-radius: 12px;
+                white-space: nowrap;
+            }
+            .menu-item {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            .menu-item:hover {
+                transform: translateY(-2px);
+                border-left-color: transparent;
+                border-bottom-color: var(--primary-red);
+            }
+            .btn-leaderboard {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Sports Council IITK</h1>
+    </header>
+
+    <div class="container">
+        
+        <nav class="sidebar">
+            <a class="menu-item active">Home</a>
+            <a class="menu-item">Games</a>
+            <a class="menu-item">Clubs</a>
+            <a class="menu-item">Awards & Scholarships</a>
+            <a class="menu-item">Events</a>
+            <a class="menu-item">CPA</a>
+            <a class="menu-item">Committee</a>
+            <a class="menu-item btn-leaderboard" href="leaderboard.html">🔥 Inferno Leaderboard</a>
+        </nav>
+
+        <main class="content">
+            
+            <div class="hero-card">
+                <div class="hero-text">
+                    <div class="hero-title">Welcome to the<br>Sports Council</div>
+                    <div class="hero-subtitle">Indian Institute of Technology Kanpur</div>
+                    
+                    <div class="news-badge">
+                        <span>●</span> Live: INFERNO 2024 Leaderboard is Live!
+                    </div>
+                </div>
+                <img src="sports.jpg" alt="IITK Sports Action" class="hero-image" onerror="this.src='https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=800'">
+            </div>
+
+            <footer class="footer">
+                HOME &nbsp;|&nbsp; CPA &nbsp;|&nbsp; COMMITTEE &nbsp;|&nbsp; CONTACT US
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
